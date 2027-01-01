@@ -1,0 +1,149 @@
+param,value,type,Appendix.Section,source,relevant.calibration.target,geography,definition
+hiv.test.rate_1,0.001502146,numeric,7.1,,cc.dx.B,atlanta,Mean probability of HIV testing per time step for Black MSM.
+hiv.test.rate_2,0.001471541,numeric,7.1,,cc.dx.H,atlanta,Mean probability of HIV testing per time step for Hispanic MSM.
+hiv.test.rate_3,0.001466421,numeric,7.1,,cc.dx.W,atlanta,Mean probability of HIV testing per time step for White MSM.
+test.window.int,3,numeric,7.1,,,,Length of the HIV test window period in time steps.(i.e. the number of time steps between infection and test positivity).
+tx.init.rate_1,0.298361113628911,numeric,7.2,,cc.linked1m.B,atlanta,Probability per time step that a Black MSM who has tested positive will initiate treatment.
+tx.init.rate_2,0.368208639586171,numeric,7.2,,cc.linked1m.H,atlanta,Probability per time step that a Hispanic MSM who has tested positive will initiate treatment.
+tx.init.rate_3,0.347998730409527,numeric,7.2,,cc.linked1m.W,atlanta,Probability per time step that a White MSM who has tested positive will initiate treatment.
+tx.halt.rate_1,0.00240455288030703,numeric,7.2,,cc.vsupp.B,atlanta,Probability per time step that Black MSM on ART will discontinue treatment.
+tx.halt.rate_2,0.00219836123666960,numeric,7.2,,cc.vsupp.H,atlanta,Probability per time step that Hispanic MSM on ART will discontinue treatment.
+tx.halt.rate_3,0.00121583776022002,numeric,7.2,,cc.vsupp.W,atlanta,Probability per time step that White MSM on ART will discontinue treatment.
+tx.reinit.rate_1,0.00255,numeric,7.3,,,United-states,Probability per time step that a Black MSM who has stopped ART will reinitiate treatment. 0.1326 per year / 52 = 0.00255
+tx.reinit.rate_2,0.00255,numeric,7.3,,,United-states,Probability per time step that a Hispanic MSM who has stopped ART will reinitiate treatment. 0.1326 per year / 52 = 0.00255
+tx.reinit.rate_3,0.00255,numeric,7.3,,,United-states,Probability per time step that a White MSM who has stopped ART will reinitiate treatment. 0.1326 per year / 52 = 0.00255
+max.time.off.tx.int,780,numeric,7.4,,,United-states,"Number of time steps off treatment before onset of AIDS, including time before diagnosis."
+vl.acute.rise.int,3,numeric,6,,,,Number of time steps to peak viremia during acute infection.
+vl.acute.peak,6.886,numeric,6,,,,Peak viral load (in log10 units) at the height of acute infection.
+vl.acute.fall.int,3,numeric,6,,,,Number of time steps from peak viremia to set-point viral load during the acute infection period.
+vl.set.point,4.5,numeric,6,,,,Set point viral load (in log10 units).
+vl.aids.onset.int,520,numeric,6,,,,Number of time steps to AIDS for a treatment-naive patient.
+vl.aids.int,104,numeric,6,,,,Duration of AIDS stage infection in time steps.
+vl.aids.peak,7,numeric,6,,,,Maximum viral load during AIDS stage.
+vl.supp,1.5,numeric,6,,,,"Log10 viral load at full suppression on ART. (VL = 50, undetectable)"
+vl.tx.down.rate,0.25,numeric,7.3,,,,Number of log10 units that viral load falls per time step from treatment initiation or re-initiation until the suppression level is reached (pre-AIDS stages). Calculated so 3 months (12 weeks) between suppressed and set point
+vl.tx.aids.down.rate,0.25,numeric,7.3,,,,Number of log10 units that viral load falls per time step fromtreatment initiation or re-initiation until the suppression level is reached (AIDS stage). . Calculated so 3 months (12 weeks) between suppressed and set point
+vl.tx.up.rate,0.25,numeric,7.3,,,,Number of log10 units that viral load rises per time step from treatment halting until expected value. . Calculated so 3 months (12 weeks) between suppressed and set point
+aids.on.tx.mort.rate,0,numeric,7.4,,,,Mortality rate per time step for persons in the AIDS stage who are currently on ART.
+aids.off.tx.mort.rate,0.000536505626353421,numeric,7.4,,disease.mr100,,Mortality rate per time step for persons in the AIDS stage who are currently off ART.
+a.rate,0.000422844226714786,numeric,5,,num (size of pop),,Rate by time step at which MSM enter the population.
+arrival.age,15,numeric,5,,,,Age (in years) of new arrivals.
+hiv.urai.prob,0.008938,numeric,8.2,,,,Probability of infection for a man having unprotected receptive anal intercourse with an infected man at set point viral load.
+hiv.uiai.prob,0.003379,numeric,8.2,,,,Probability of infection for an uncircumcised man having unprotected insertive anal intercourse with an infected man at set point viral load.
+hiv.acute.or,6,numeric,8.2,,,,Odds ratio comparing the odds of infection when the positive partner is in the acute stage to the odds of infection predicted by elevated viral load alone.
+hiv.circ.or,0.4,numeric,8.2,,,,Odds ratio comparing the odds of infection from insertive anal sex when the negative insertive partner is circumcised vs. not circumcised.
+hiv.cond.eff.or,0.95,numeric,8.2,,,,Odds ratio comparing the odds of HIV infection from anal sex when a condom is used properly vs. not used (biological efficacy).
+cond.scale,1,numeric,4,,,,Scalar for condom use probability for model calibration.
+cond.fail.or_1,0.3,numeric,"9.3,9.4",,,,condom failures for Black MSM. (assumption)
+cond.fail.or_2,0.3,numeric,"9.3,9.4",,,,condom failures for Hispanic MSM. (assumption)
+cond.fail.or_3,0.3,numeric,8.2,Rosenberg 2018 (Ann Epi),I.prev.dx.B,,condom failures for white MSM. (assumption)
+hiv.circ.prob_1,0.874,numeric,5.2,19,,,Probability that a Black new arrival in the population will be circumcised.
+hiv.circ.prob_2,0.874,numeric,5.2,19,,,Probability that a Hispanic new arrival in the population will be circumcised.
+hiv.circ.prob_3,0.918,numeric,5.2,19,,,Probability that a White new arrival in the population will be circumcised.
+acts.scale,1,numeric,4,,,,Scalar for main/casual act rate for model calibration.
+acts.aids.vl,5.75,numeric,4,17,,,Viral load level after which sexual act rate goes to zero.
+hiv.trans.scale_1,3.47101560667349,numeric,8.2,Rosenberg 2018 (Ann Epi),I.prev.dx.H,,Relative scalar on base infection probabilities for model calibration for Black men.
+hiv.trans.scale_2,0.512976760905261,numeric,8.2,Rosenberg 2018 (Ann Epi),I.prev.dx.W,,Relative scalar on base infection probabilities for model calibration for Hispanic men.
+hiv.trans.scale_3,0.457558450979665,numeric,8.2,,,,Relative scalar on base infection probabilities for model calibration for White men.
+hiv.gono.rect.or,2.78,numeric,8.2,,,,Odds ratio comparing the odds of HIV infection given current rectal gonorrhea to the odds of HIV infection in the absence of current rectal gonorrhea.
+hiv.gono.uret.or,1.73,numeric,8.2,,,,Odds ratio comparing the odds of HIV infection given current urethral gonorrhea to the odds of HIV infection in the absence of current urethral gonorrhea.
+hiv.chla.rect.or,2.78,numeric,8.2,,,,Odds ratio comparing the odds of HIV infection given current rectal chlamydia to the odds of HIV infection in the absence of current rectal chlamydia.
+hiv.chla.uret.or,1.73,numeric,8.2,,,,Odds ratio comparing the odds of HIV infection given current urethral chlamydia to the odds of HIV infection in the absence of current urethral chlamydia.
+hiv.dual.rr,0.2,numeric,7.5,,,,"Additive proportional risk, from 0 to 1, for HIV infection given dualinfection with both gonorrhea and chlamydia."
+hiv.syph.or,2.67,numeric,,,,,Odds ratio comparing the odds of HIV infection given current syphilis to the odds of HIV infection in the absence of current syphilis. (PMC8543214)
+riskh.start,-52,numeric,7.5,,,,Time step at which behavioral risk history assessment occurs.
+prep.start,0,numeric,missing?,"2020 CDC HIV surveillance data , 2017 National HIV Behavioral Surveillance findings",cc.prep.B,,Time step at which the PrEP intervention should start.
+prep.start.rate_1,0.00554146887680583,numeric,missing?,"2020 CDC HIV surveillance data , 2017 National HIV Behavioral Surveillance findings",cc.prep.H,,Probability of starting PrEP given current indications for Black MSM.
+prep.start.rate_2,0.00423228372076054,numeric,missing?,"2020 CDC HIV surveillance data , 2017 National HIV Behavioral Surveillance findings",cc.prep.W,,Probability of starting PrEP given current indications for Hispanic MSM.
+prep.start.rate_3,0.00662106571520366,numeric,missing?,,,,Probability of starting PrEP given current indications for White MSM.
+prep.adhr.dist_1,0.089,numeric,missing?,,,,"Proportion of men who are low, medium, and high adherent to PrEP for Black MSM."
+prep.adhr.dist_2,0.127,numeric,missing?,,,,"Proportion of men who are low, medium, and high adherent to PrEP for Hispanic MSM."
+prep.adhr.dist_3,0.784,numeric,missing?,50,,,"Proportion of men who are low, medium, and high adherent to PrEP for White MSM."
+prep.adhr.or_1,0.69,numeric,missing?,50,,,Odds ratio for infection per act associated with each level of adherence for Black MSM.
+prep.adhr.or_2,0.19,numeric,missing?,50,,,Odds ratio for infection per act associated with each level of adherence for Hispanic MSM.
+prep.adhr.or_3,0.01,numeric,missing?,https://onlinelibrary.wiley.com/doi/10.1002/jia2.25252,,,Odds ratio for infection per act associated with each level of adherence for White MSM.
+prep.discont.int_1,33.42,numeric,missing?,https://onlinelibrary.wiley.com/doi/10.1002/jia2.25252,,,Median interval until PrEP discontinuation in time steps for Black MSM. Calculated to get 56% retention 1Y and 41% 2Y
+prep.discont.int_2,57.48,numeric,missing?,https://onlinelibrary.wiley.com/doi/10.1002/jia2.25252,,,Median interval until PrEP discontinuation in time steps for Hispanic MSM. Median interval until PrEP discontinuation in time steps for Black MSM. Calculated to get 56% retention 1Y and 41% 2Y
+prep.discont.int_3,57.39,numeric,missing?,,,,Median interval until PrEP discontinuation in time steps for White MSM. Median interval until PrEP discontinuation in time steps for Black MSM. Calculated to get 56% retention 1Y and 41% 2Y
+prep.tst.int,12.8571,numeric,missing?,,,,Testing interval by time steps for those who are actively on PrEP. This overrides the mean testing interval parameters.
+prep.risk.reassess.int,52,numeric,7.5,,,,Interval for reassessment of risk indications of active PrEP users. Default of `52` for yearly reassessment when time unit is weekly -  use `Inf` for no reassessment.
+prep.sti.tx.prob,1,numeric,missing?,,,,Probability of any STI treatment given positive screening during PrEP visit.
+sti.prep.tx.prob,1,numeric,,,,,Probability of any STI treatment given positive screening during PrEP visit.
+sti.screening.dist,stochastic,character,12,,,,"Either `""stochastic""` for random (memoryless) STI screening or `""deterministic""` for screening based on interval since last screening time (1/rates)."
+sti.screen.prep.rate,0.07692308,numeric,12,,,,Rate per time step for asymptomatic urogenital STI screening for MSM not diagnosed with HIV and on PrEP. (mean interval = 13 weeks - 3months)
+sti.screen.prep.start,1,numeric,12,,,,Time step to initiate PrEP-based STI screening (may be after `prep.start` to stabilize STI incidence during calibration).
+sti.screen.rect.hivneg.prob,0.48,numeric,12,,,,Probability of rectal site screening for any STI given urogenital screening for MSM not diagnosed with HIV and not on PrEP.
+sti.screen.rect.hivpos.prob,0.63,numeric,12,,,,Probability of rectal site screening for any STI given urogenital screening for MSM diagnosed with HIV.
+sti.screen.rect.prep.prob,1,numeric,,,,,Probability of rectal site screening for any STI given  urogenital screening for MSM not diagnosed with HIV and on PrEP.
+sti.cond.eff.or,0.95,numeric,"9.3,9.4",,,,Odds ratio comparing the odds of STI infection from anal sex when a condom is used vs. not used properly (biological efficacy)..
+gono.uret.prob,0.20,numeric,9.4,,ir100.gc,atlanta,Probability of urethral gonorrhea infection per act.
+gono.rect.sympt.prob,0.1,numeric,10,,,,Probability of symptoms given infection with rectal gonorrhea.
+gono.uret.sympt.prob,0.9333,numeric,10,,,,Probability of symptoms given infection with urethral gonorrhea.
+gono.tx.recov.int,1.4,numeric,11,,,,Average duration in time steps of treated gonorrhea.
+gono.ntx.recov.int,26,numeric,11,,,,Average duration in time steps of untreated gonorrhea.
+gono.sympt.tx.prob_1,0.9,numeric,10,,,,Probability of treatment for symptomatic gonorrhea for Black MSM.
+gono.sympt.tx.prob_2,0.9,numeric,10,,,,Probability of treatment for symptomatic gonorrhea for Hispanic MSM.
+gono.sympt.tx.prob_3,0.9,numeric,10,,,,Probability of treatment for symptomatic gonorrhea for White MSM.
+gono.asympt.tx.prob_1,0.95,numeric,10,,,,Probability of treatment for asymptomatic gonorrhea for Black MSM.
+gono.asympt.tx.prob_2,0.95,numeric,10,,,,Probability of treatment for asymptomatic gonorrhea for Hispanic MSM.
+gono.asympt.tx.prob_3,0.95,numeric,10,,,,Probability of treatment for asymptomatic gonorrhea for White MSM.
+gono.screen.hivneg.rate,0.008120081,numeric,12,,,,Rate per time step for asymptomatic urogenital gonorrhea screening  for MSM not diagnosed with HIV and not on PrEP.
+gono.screen.hivpos.rate,0.01492537,numeric,12,,,,Rate per time step for asymptomatic urogenital gonorrhea screening for MSM diagnosed with HIV.
+chla.uret.prob,0.19,numeric,9.3,,ir100.ct,atlanta,Probability of urethral chlamydia infection per act.
+chla.rect.sympt.prob,0.1,numeric,10,,,,Probability of symptoms given infection with rectal chlamydia.
+chla.uret.sympt.prob,0.95,numeric,11,,,,Probability of symptoms given infection with urethral chlamydia.
+chla.tx.recov.int,1.4,numeric,10,,,,Average duration in time steps of treated chlamydia.
+chla.ntx.recov.int,32,numeric,12,,,,Average duration in time steps of untreated chlamydia.
+chla.sympt.tx.prob_1,0.9,numeric,10,,,,Probability of treatment for symptomatic chlamydia for Black MSM.
+chla.sympt.tx.prob_2,0.9,numeric,10,,,,Probability of treatment for symptomatic chlamydia for Hispanic MSM.
+chla.sympt.tx.prob_3,0.9,numeric,10,,,,Probability of treatment for symptomatic chlamydia for White MSM.
+chla.asympt.tx.prob_1,0.95,numeric,10,,,,Probability of treatment for asymptomatic chlamydia for Black MSM.
+chla.asympt.tx.prob_2,0.95,numeric,10,,,,Probability of treatment for asymptomatic chlamydia for Hispanic MSM.
+chla.asympt.tx.prob_3,0.95,numeric,"9.3,9.4",,,,Probability of treatment for asymptomatic chlamydia for White MSM.
+chla.screen.hivneg.rate,0.008120081,numeric,12,,,,Rate per time step for asymptomatic urogenital chlamydia screening for MSM not diagnosed with HIV and not on PrEP.
+chla.screen.hivpos.rate,0.01492537,numeric,12,,,,Rate per time step for asymptomatic urogenital chlamydia screening for MSM diagnosed with HIV.
+syph.prob,0.115,numeric,,,,,Probability of syphilis infection per act given that the infected partner is infectious.
+syph.sympt.prob_1,0,numeric,,,,,Probability of syphilis symptomes given infection (exposed).
+syph.sympt.prob_2,0.22,numeric,,,,,Probability of syphilis symptomes given infection (primary). prim | sec == 0.4
+syph.sympt.prob_3,0.22,numeric,,,,,Probability of syphilis symptomes given infection (secondary).
+syph.sympt.prob_4,0.05,numeric,,,,,Probability of syphilis symptomes given infection (early latent).
+syph.sympt.prob_5,0,numeric,,,,,Probability of syphilis symptomes given infection (latent).
+syph.sympt.prob_6,1,numeric,,,,,Probability of syphilis symptomes given infection (tertiary).
+syph.prog.int_1,4,numeric,,,,,Average duration (in weeks) from the incubating to the primary stage of syphilis infection.
+syph.prog.int_2,7,numeric,,,,,Average duration (in weeks) from the primary to secondary stage of syphilis infection.
+syph.prog.int_3,15,numeric,,,,,Average duration (in weeksl from the secondary to early latent stage of syphilis infection.
+syph.prog.int_4,30,numeric,,,,,Average duration (in weeks) from the early to late latent stage of syphilis infection. (prim + sec + early lat = 52)
+syph.prog.int_5,780,numeric,,,,,Average duration (in weeks) from the late latent to tertiary stage of syphilis infection (~15 years).
+syph.prog.int_6,Inf,numeric,,,,,Average duration (in weeks) in the tertiary stage of syphilis infection.
+syph.sympt.tx.prob_1,0.017,numeric,,,,,Probability of treatment initiation upon start of symptoms for symptomatic syphilis (TUITE 2020).
+syph.sympt.tx.prob_2,0.017,numeric,,,,,Probability of treatment initiation upon start of symptoms for symptomatic syphilis.
+syph.sympt.tx.prob_3,0.017,numeric,,,,,Probability of treatment initiation upon start of symptoms for symptomatic syphilis.
+syph.asympt.tx.prob_1,1,numeric,,,,,Probability of treatment initiation upon diagnosis for asymptomatic syphilis.
+syph.asympt.tx.prob_2,1,numeric,,,,,Probability of treatment initiation upon diagnosis for asymptomatic syphilis.
+syph.asympt.tx.prob_3,1,numeric,,,,,Probability of treatment initiation upon diagnosis for asymptomatic syphilis.
+syph.screen.hivneg.rate,0.008120081,numeric,,,,,Rate per time step for asymptomatic syphilis screening for MSM not diagnosed with HIV and not on PrEP. (TUITE 2020)
+syph.screen.hivpos.rate,0.01492537,numeric,,,,,Rate per time step for asymptomatic syphilis screening for MSM diagnosed with HIV.(TUITE 2020)
+syph.cond.eff.or,0.7,numeric,8.2,,,,Odds ratio comparing the odds of Syph infection from anal sex when a condom is used properly vs. not used (biological efficacy). https://pmc.ncbi.nlm.nih.gov/articles/PMC4660551/#sec1-4
+hc.stigma.prev_1,0.286,numeric,,AMIS,,atlanta,Prevalence of healthcare stigma for NH Black MSM aged <35.
+hc.stigma.prev_2,0.235,numeric,,AMIS,,atlanta,Prevalence of healthcare stigma for NH Black MSM aged 35+.
+hc.stigma.prev_3,0.312,numeric,,AMIS,,atlanta,Prevalence of healthcare stigma for Hispanic MSM aged <35.
+hc.stigma.prev_4,0.264,numeric,,AMIS,,atlanta,Prevalence of healthcare stigma for Hispanic MSM aged 35+.
+hc.stigma.prev_5,0.339,numeric,,AMIS,,atlanta,Prevalence of healthcare stigma for NH White/Other MSM aged <35.
+hc.stigma.prev_6,0.272,numeric,,AMIS,,atlanta,Prevalence of healthcare stigma for NH White/Other MSM aged 35+.
+hc.stigma.screen.rr_1,0.95,numeric,,AMIS,,atlanta,Screening RR for NH Black MSM <35 with HC stigma.
+hc.stigma.screen.rr_2,1.00,numeric,,AMIS,,atlanta,Screening RR for NH Black MSM 35+ with HC stigma.
+hc.stigma.screen.rr_3,0.84,numeric,,AMIS,,atlanta,Screening RR for Hispanic MSM <35 with HC stigma.
+hc.stigma.screen.rr_4,1.00,numeric,,AMIS,,atlanta,Screening RR for Hispanic MSM 35+ with HC stigma.
+hc.stigma.screen.rr_5,0.94,numeric,,AMIS,,atlanta,Screening RR for NH White/Other MSM <35 with HC stigma.
+hc.stigma.screen.rr_6,1.00,numeric,,AMIS,,atlanta,Screening RR for NH White/Other MSM 35+ with HC stigma.
+hc.stigma.link.rr,0.95,numeric,,AMIS,,atlanta,ART linkage RR for agents with HC stigma (uniform across race/age).
+hc.stigma.halt.hr,1.25,numeric,,secondary lit,,atlanta,ART discontinuation HR for agents with HC stigma (uniform across race/age).
+intv.start,Inf,numeric,,,,atlanta,Timestep at which intervention begins. Default Inf (never).
+intv.screen.mult,1,numeric,,,,atlanta,Intervention multiplier on HIV screening rate. Default 1 (no intervention).
+intv.link.mult,1,numeric,,,,atlanta,Intervention multiplier on ART linkage probability (capped at 1). Default 1 (no intervention).
+intv.retain.mult,1,numeric,,,,atlanta,Intervention divisor on ART discontinuation rate. Default 1 (no intervention).
+intv.target,0,numeric,,,,atlanta,Intervention target: 0=overall 1=YBMSM 2=HSS 3=YMSM 4=YBMSM+HSS 5=screen-positive. Default 0.
+intv.counterfactual,0,numeric,,,,atlanta,Counterfactual target code (0=none). Disables stigma effects for targeted agents.
+intv.screen.sens,0,numeric,,,,atlanta,Imperfect stigma screening sensitivity (0=disabled).
+intv.screen.spec,0,numeric,,,,atlanta,Imperfect stigma screening specificity.
+intv.adj.stigma.prev,0,numeric,,,,atlanta,Adjusted stigma prevalence for NHB <35 (0=disabled).
